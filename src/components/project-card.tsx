@@ -8,6 +8,7 @@ import type { Project } from '@/content/types';
 import { cn } from '@/lib/utils';
 
 import { BrandIcon } from './primitives';
+import { ProjectVideo } from './project-video';
 
 const VISIBLE_TAGS = 6;
 
@@ -57,6 +58,7 @@ export const ProjectCard = ({ project, openLabel, activeSkill, onOpen, buttonRef
             className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
         )}
+        <ProjectVideo src={project.video} />
       </div>
 
       {project.links.length > 0 && (

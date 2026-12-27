@@ -29,6 +29,7 @@ interface ProjectBase {
   nodes: Omit<ArchNode, 'label' | 'description'>[];
   edges: ArchEdge[];
   images: Omit<ProjectImage, 'alt'>[];
+  video: string;
 }
 
 export interface ProjectText {
@@ -45,6 +46,7 @@ export interface ProjectText {
 
 const jobAnalyzer: ProjectBase = {
   slug: 'job-analyzer',
+  video: '/projects/job-analyzer.mp4',
   title: 'Job Analyzer',
   stack: [
     'Java',
@@ -67,14 +69,14 @@ const jobAnalyzer: ProjectBase = {
   ],
   links: [{ key: 'gitlab', href: 'https://gitlab.com/grabych-jr3/job-analyzer' }],
   nodes: [
-    { id: 'browser', kind: 'client', x: 10, y: 50 },
-    { id: 'api', sub: 'Spring Boot', kind: 'service', x: 32, y: 50 },
-    { id: 'postgres', sub: 'PostgreSQL', kind: 'database', x: 32, y: 14 },
-    { id: 'redis', kind: 'cache', x: 32, y: 86 },
-    { id: 'kafka', kind: 'broker', x: 56, y: 50 },
-    { id: 'search', sub: 'Java 21', kind: 'service', x: 78, y: 18 },
-    { id: 'analyzer', sub: 'Spring AI', kind: 'service', x: 74, y: 68 },
-    { id: 'gemini', sub: 'Gemini API', kind: 'external', x: 90, y: 88 },
+    { id: 'browser', sub: 'HTML, JavaScript', kind: 'client', x: 10, y: 50 },
+    { id: 'api', sub: 'Spring Boot', kind: 'service', x: 33, y: 50 },
+    { id: 'postgres', sub: 'PostgreSQL', kind: 'database', x: 33, y: 12 },
+    { id: 'redis', sub: 'Redis', kind: 'cache', x: 56, y: 88 },
+    { id: 'kafka', sub: 'Apache Kafka', kind: 'broker', x: 57, y: 26 },
+    { id: 'search', sub: 'Spring Boot', kind: 'service', x: 84, y: 12 },
+    { id: 'analyzer', sub: 'Spring Boot', kind: 'service', x: 84, y: 54 },
+    { id: 'gemini', sub: 'Gemini API', kind: 'external', x: 86, y: 90 },
   ],
   edges: [
     { from: 'browser', to: 'api' },
@@ -87,15 +89,18 @@ const jobAnalyzer: ProjectBase = {
     { from: 'analyzer', to: 'kafka', async: true },
     { from: 'kafka', to: 'api', async: true },
     { from: 'analyzer', to: 'gemini' },
+    { from: 'search', to: 'redis' },
+    { from: 'analyzer', to: 'redis' },
   ],
   images: [
     { src: '/projects/job-analyzer.webp', width: 1280, height: 800 },
-    { src: '/projects/job-analyzer-search.webp', width: 1280, height: 800 },
+    { src: '/projects/job-analyzer-results.webp', width: 1280, height: 800 },
   ],
 };
 
 const ecommerce: ProjectBase = {
   slug: 'scalable-e-commerce',
+  video: '/projects/scalable-e-commerce.mp4',
   title: 'Scalable E-Commerce',
   stack: [
     'Java',
@@ -113,18 +118,19 @@ const ecommerce: ProjectBase = {
     'Maven',
     'JUnit 5',
     'Mockito',
+    'JMeter',
     'Git',
   ],
   links: [{ key: 'github', href: 'https://github.com/grabych-jr3/Scalable-E-Commerce' }],
   nodes: [
-    { id: 'client', kind: 'client', x: 10, y: 50 },
-    { id: 'gateway', sub: 'Spring Cloud', kind: 'service', x: 32, y: 50 },
-    { id: 'user', sub: 'PostgreSQL', kind: 'service', x: 52, y: 12 },
-    { id: 'cart', sub: 'PostgreSQL', kind: 'service', x: 52, y: 46 },
-    { id: 'order', sub: 'PostgreSQL', kind: 'service', x: 50, y: 80 },
-    { id: 'product', sub: 'PostgreSQL, Redis', kind: 'service', x: 82, y: 14 },
-    { id: 'payment', sub: 'PostgreSQL', kind: 'service', x: 74, y: 64 },
-    { id: 'stripe', sub: 'Checkout', kind: 'external', x: 90, y: 88 },
+    { id: 'client', sub: 'REST', kind: 'client', x: 8, y: 50 },
+    { id: 'gateway', sub: 'Spring Boot', kind: 'service', x: 28, y: 50 },
+    { id: 'user', sub: 'Spring Boot', kind: 'service', x: 52, y: 12 },
+    { id: 'cart', sub: 'Spring Boot', kind: 'service', x: 54, y: 48 },
+    { id: 'order', sub: 'Spring Boot', kind: 'service', x: 50, y: 88 },
+    { id: 'product', sub: 'Spring Boot', kind: 'service', x: 84, y: 8 },
+    { id: 'payment', sub: 'Spring Boot', kind: 'service', x: 80, y: 71 },
+    { id: 'stripe', sub: 'Stripe API', kind: 'external', x: 88, y: 96 },
   ],
   edges: [
     { from: 'client', to: 'gateway' },
@@ -141,11 +147,15 @@ const ecommerce: ProjectBase = {
     { from: 'payment', to: 'product' },
     { from: 'payment', to: 'stripe' },
   ],
-  images: [{ src: '/projects/scalable-e-commerce.webp', width: 1280, height: 800 }],
+  images: [
+    { src: '/projects/scalable-e-commerce-load.webp', width: 1280, height: 800 },
+    { src: '/projects/scalable-e-commerce.webp', width: 1280, height: 800 },
+  ],
 };
 
 const oswoj: ProjectBase = {
   slug: 'oswoj-krakow',
+  video: '/projects/oswoj-krakow.mp4',
   title: 'Oswój Kraków',
   stack: ['Next.js', 'TypeScript', 'MapLibre', 'AI SDK', 'Python', 'Vercel', 'Git'],
   links: [
@@ -154,8 +164,8 @@ const oswoj: ProjectBase = {
   ],
   nodes: [
     { id: 'browser', sub: 'MapLibre', kind: 'client', x: 12, y: 30 },
-    { id: 'app', sub: 'Next.js, AI SDK', kind: 'service', x: 44, y: 30 },
-    { id: 'models', kind: 'external', x: 82, y: 18 },
+    { id: 'app', sub: 'Next.js', kind: 'service', x: 44, y: 30 },
+    { id: 'models', sub: 'AI SDK', kind: 'external', x: 82, y: 18 },
     { id: 'sources', sub: 'GTFS, OSM', kind: 'external', x: 12, y: 80 },
     { id: 'scripts', sub: 'Python', kind: 'service', x: 44, y: 80 },
     { id: 'data', sub: 'JSON, GeoJSON', kind: 'database', x: 76, y: 66 },
@@ -176,6 +186,7 @@ const oswoj: ProjectBase = {
 
 const clearpath: ProjectBase = {
   slug: 'clearpath',
+  video: '/projects/clearpath.mp4',
   title: 'ClearPath',
   stack: [
     'Java',
@@ -200,10 +211,10 @@ const clearpath: ProjectBase = {
   nodes: [
     { id: 'app', sub: 'Flutter', kind: 'client', x: 10, y: 50 },
     { id: 'api', sub: 'Spring Boot', kind: 'service', x: 34, y: 50 },
-    { id: 'postgis', sub: 'PostGIS', kind: 'database', x: 34, y: 14 },
-    { id: 'ors', kind: 'external', x: 56, y: 84 },
-    { id: 'kafka', sub: 'Redpanda', kind: 'broker', x: 60, y: 50 },
-    { id: 'vision', sub: 'FastAPI, OpenCV', kind: 'service', x: 84, y: 50 },
+    { id: 'postgis', sub: 'PostgreSQL, PostGIS', kind: 'database', x: 34, y: 14 },
+    { id: 'ors', sub: 'OpenRouteService', kind: 'external', x: 56, y: 84 },
+    { id: 'kafka', sub: 'Kafka (Redpanda)', kind: 'broker', x: 60, y: 50 },
+    { id: 'vision', sub: 'FastAPI', kind: 'service', x: 84, y: 50 },
     { id: 'gemini', sub: 'Gemini API', kind: 'external', x: 88, y: 16 },
   ],
   edges: [
@@ -227,7 +238,7 @@ export const buildProjects = (
   texts: Record<ProjectSlug, ProjectText>,
   liveLabel: string,
 ): Project[] =>
-  BASES.map(({ slug, title, stack, links, nodes, edges, images }) => {
+  BASES.map(({ slug, title, stack, links, nodes, edges, images, video }) => {
     const text = texts[slug as ProjectSlug];
     const labels: Record<LinkKey, string> = { github: 'GitHub', gitlab: 'GitLab', live: liveLabel, demo: 'Demo' };
 
@@ -247,5 +258,6 @@ export const buildProjects = (
         edges,
       },
       images: images.map((image, index) => ({ ...image, alt: text.imageAlts[index] ?? title })),
+      video,
     };
   });

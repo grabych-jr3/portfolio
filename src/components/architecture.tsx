@@ -1,6 +1,7 @@
 'use client';
 
 import { Database, Globe, Monitor, Server, Waypoints, Zap, type LucideIcon } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 
 import type { ArchEdge, ArchNode, Architecture as ArchitectureData, NodeKind } from '@/content/types';
@@ -94,7 +95,7 @@ const ARROW = 'M-6-4 0 0-6 4';
 
 interface ArchitectureProps {
   architecture: ArchitectureData;
-  /** Caption shown while no node is selected. */
+  /** Caption shown while no node is hovered or pinned. */
   hint?: string;
 }
 
@@ -103,7 +104,10 @@ export const Architecture = ({ architecture, hint }: ArchitectureProps) => {
   const nodeRefs = useRef(new Map<string, HTMLElement>());
   const captionId = useId();
   const [layout, setLayout] = useState<Layout | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
+  const reduceMotion = useReducedMotion();
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [pinned, setPinned] = useState<string | null>(null);
+  const selected = hovered ?? pinned;
 
   useLayoutEffect(() => {
     const box = boxRef.current;
@@ -135,11 +139,11 @@ export const Architecture = ({ architecture, hint }: ArchitectureProps) => {
   return (
     <div data-architecture="">
       <div className="overflow-x-auto overscroll-x-contain rounded-xl border border-border bg-background">
-        <div className="min-w-[600px] p-4 sm:min-w-0">
+        <div className="min-w-[740px] p-4 sm:min-w-0">
           <div ref={boxRef} className="relative h-[360px] w-full sm:h-[400px]">
             <svg aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
               {layout &&
-                toLinks(architecture.edges).map((link) => {
+                toLinks(architecture.edges).map((link, index) => {
                   const line = segment(link, architecture, layout);
                   if (!line) return null;
                   const lit = selected !== null && (link.from === selected || link.to === selected);
@@ -159,8 +163,28 @@ export const Architecture = ({ architecture, hint }: ArchitectureProps) => {
                         d={`M${line.x1} ${line.y1}L${line.x2} ${line.y2}`}
                         strokeWidth={lit ? 1.5 : 1}
                         strokeDasharray={link.async ? '4 4' : undefined}
-                      />
+                      >
+                        {link.async && !link.both && !reduceMotion && (
+                          <animate attributeName="stroke-dashoffset" from="8" to="0" dur="0.6s" repeatCount="indefinite" />
+                        )}
+                      </path>
                       <path d={ARROW} transform={`translate(${line.x2} ${line.y2}) rotate(${line.angle})`} />
+                      {!reduceMotion &&
+                        (link.both ? [false, true] : [false]).map((back) => (
+                          <circle key={String(back)} r={link.async ? 2.5 : 2} fill="currentColor" stroke="none">
+                            <animateMotion
+                              path={
+                                back
+                                  ? `M${line.x2} ${line.y2}L${line.x1} ${line.y1}`
+                                  : `M${line.x1} ${line.y1}L${line.x2} ${line.y2}`
+                              }
+                              dur={link.async ? '2.4s' : '3.2s'}
+                              // Negative offsets keep the links out of step with each other.
+                              begin={`-${(index * 0.7 + (back ? 1.2 : 0)).toFixed(1)}s`}
+                              repeatCount="indefinite"
+                            />
+                          </circle>
+                        ))}
                       {link.both && (
                         <path d={ARROW} transform={`translate(${line.x1} ${line.y1}) rotate(${line.angle + 180})`} />
                       )}
@@ -180,9 +204,17 @@ export const Architecture = ({ architecture, hint }: ArchitectureProps) => {
                     if (el) nodeRefs.current.set(node.id, el);
                     else nodeRefs.current.delete(node.id);
                   }}
-                  aria-pressed={selected === node.id}
+                  aria-pressed={pinned === node.id}
                   aria-describedby={captionId}
-                  onClick={() => setSelected(selected === node.id ? null : node.id)}
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(node.id)}
+                  onPointerLeave={() => setHovered(null)}
+                  onFocus={(e) => e.currentTarget.matches(':focus-visible') && setHovered(node.id)}
+                  onBlur={() => setHovered(null)}
+                  onClick={(e) => {
+                    // A mouse already shows the details on hover. Touch and keyboard toggle them.
+                    if ((e.nativeEvent as PointerEvent).pointerType === 'mouse') return;
+                    setPinned(pinned === node.id ? null : node.id);
+                  }}
                   className={cn(
                     'absolute flex w-max -translate-x-1/2 -translate-y-1/2 items-center gap-2 border border-foreground/25 bg-card px-3 py-2 text-left text-xs whitespace-nowrap transition-[opacity,border-color] duration-300 hover:border-foreground sm:text-[13px]',
                     shape,
@@ -195,7 +227,7 @@ export const Architecture = ({ architecture, hint }: ArchitectureProps) => {
                   <Icon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
                   <span className="block">
                     <span className="block font-medium">{node.label}</span>
-                    {node.sub && <span className="block text-[11px] leading-4 text-muted-foreground">{node.sub}</span>}
+                    <span className="block text-[11px] leading-4 text-muted-foreground">{node.sub}</span>
                   </span>
                 </button>
               );

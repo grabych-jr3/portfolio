@@ -6,8 +6,8 @@ export type NodeKind = 'client' | 'service' | 'broker' | 'cache' | 'database' | 
 export interface ArchNode {
   id: string;
   label: string;
-  /** Short technology line, e.g. "Spring Boot". */
-  sub?: string;
+  /** Technology the part is built with, e.g. "Spring Boot". The label holds its name. */
+  sub: string;
   kind: NodeKind;
   /** Position of the node centre in percent (0-100) of the diagram box. */
   x: number;
@@ -57,6 +57,8 @@ export interface Project {
   links: ProjectLink[];
   /** The first image is the card cover, all of them form the dialog gallery. */
   images: ProjectImage[];
+  /** Short silent loop that plays over the cover while the card is on screen. */
+  video: string;
   architecture: Architecture;
 }
 

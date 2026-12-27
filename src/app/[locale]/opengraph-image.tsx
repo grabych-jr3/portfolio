@@ -23,8 +23,8 @@ const OpengraphImage = async ({ params }: { params: Promise<{ locale: string }> 
           flexDirection: 'column',
           justifyContent: 'center',
           padding: 96,
-          background: '#ffffff',
-          color: '#0a0a0a',
+          background: '#121212',
+          color: '#fafafa',
         }}
       >
         <div
@@ -35,8 +35,8 @@ const OpengraphImage = async ({ params }: { params: Promise<{ locale: string }> 
             width: 112,
             height: 112,
             borderRadius: 28,
-            background: '#171717',
-            color: '#fafafa',
+            background: '#fafafa',
+            color: '#171717',
             fontSize: 48,
           }}
         >
@@ -46,7 +46,7 @@ const OpengraphImage = async ({ params }: { params: Promise<{ locale: string }> 
         <div style={{ display: 'flex', marginTop: 20, fontSize: 40 }}>
           {SITE.name}, {hero.card.role}
         </div>
-        <div style={{ display: 'flex', marginTop: 32, fontSize: 30, color: '#666666' }}>
+        <div style={{ display: 'flex', marginTop: 32, fontSize: 30, color: '#a3a3a3' }}>
           Kraków · Spring Boot · Apache Kafka
         </div>
       </div>
