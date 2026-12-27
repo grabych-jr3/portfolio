@@ -76,7 +76,7 @@ export const DockItem = ({ label, icon, href, onClick, showLabel, active, classN
           layoutId="dock-active"
           aria-hidden="true"
           transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-          className="absolute inset-0 rounded-full bg-muted"
+          className="absolute inset-0 -z-10 rounded-full bg-muted"
         />
       ) : null}
       <motion.span
