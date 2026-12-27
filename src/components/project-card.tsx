@@ -34,7 +34,7 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard = ({ project, openLabel, activeSkill, onOpen, buttonRef }: ProjectCardProps) => {
-  const [cover] = project.images;
+  const cover = project.poster ?? project.images[0];
   const matches = activeSkill !== null && project.stack.includes(activeSkill);
   let tags = project.stack.slice(0, VISIBLE_TAGS);
   if (matches && !tags.includes(activeSkill)) tags = [...tags.slice(0, -1), activeSkill];

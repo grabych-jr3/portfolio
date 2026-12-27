@@ -3,9 +3,9 @@ import type { Content } from './types';
 
 export const pl: Content = {
   meta: {
-    title: 'Vladyslav Hrabovskyi | Java Backend Developer, Kraków',
+    title: 'Vladyslav Hrabovskyi | Software Engineer, Kraków',
     description:
-      'Java backend developer z Krakowa: Spring Boot i Apache Kafka. Szukam stażu lub stanowiska junior. Projekty ze schematami architektury.',
+      'Software engineer z Krakowa, głównie Java i Spring Boot. Szukam stażu lub stanowiska junior. Projekty ze schematami architektury.',
   },
   nav: {
     home: 'Start',
@@ -18,13 +18,13 @@ export const pl: Content = {
   },
   hero: {
     greeting: 'Cześć, jestem Vlad',
-    lead: 'Java backend developer z Krakowa. Buduję mikroserwisy w Spring Boot i Apache Kafka. Szukam stażu lub stanowiska junior.',
+    lead: 'Software engineer z Krakowa. Pracuję głównie w Javie i Spring Boot. Szukam stażu lub stanowiska junior.',
     cv: 'Pobierz CV',
     copy: 'Kopiuj e-mail',
     copied: 'Skopiowano e-mail',
     card: {
-      role: 'Java Backend Developer',
-      bio: 'Student informatyki na UKEN, buduję backendy.',
+      role: 'Software Engineer',
+      bio: 'Student informatyki na UKEN, tworzę oprogramowanie.',
       contact: 'Kontakt',
       photoAlt: 'Zdjęcie: Vladyslav Hrabovskyi',
     },
@@ -32,7 +32,7 @@ export const pl: Content = {
   about: {
     title: 'O mnie',
     paragraphs: [
-      'Skupiam się na mikroserwisach sterowanych zdarzeniami w Javie, Spring Boot i Apache Kafka. Buduję systemy backendowe od początku do końca: architekturę, bazy danych, API, integracje z zewnętrznymi usługami i funkcje oparte na LLM.',
+      'Zajmuję się tworzeniem oprogramowania od początku do końca: od architektury, baz danych i API po integracje z zewnętrznymi usługami i funkcje oparte na LLM. Pracuję głównie w Javie i Spring Boot, tworzę też aplikacje webowe w Next.js i TypeScript.',
       'Jako Team Lead zaplanowałem i koordynowałem pracę, która doprowadziła nasz zespół od pomysłu do finału konkursu Open Data App 2026 Miasta Krakowa.',
       'Mówię po polsku (C1), angielsku (B2), ukraińsku (język ojczysty) i rosyjsku (C2).',
     ],
@@ -78,8 +78,8 @@ export const pl: Content = {
             'GitLab CI/CD uruchamia testy, buduje obrazy Docker i pozwala ręcznie wdrożyć produkcję.',
           ],
           imageAlts: [
-            'Strona główna Job Analyzer: nagłówek o dopasowaniu CV do ofert IT i przykładowa lista trzech ofert z ocenami 92, 74 i 58.',
-            'Wyniki Job Analyzer z danymi demo: oferty ocenione na 92% i 81% względem wgranego CV, każda z krótkim uzasadnieniem.',
+            'Strona główna Job Analyzer na laptopie i telefonie: nagłówek o dopasowaniu CV do ofert IT i przykładowa lista trzech ofert z ocenami 92, 74 i 58.',
+            'Wyniki Job Analyzer na laptopie i telefonie: przykładowe oferty ocenione na 92% i 81% względem wgranego CV, każda z krótkim uzasadnieniem.',
           ],
           nodes: {
             browser: { label: 'Klient web', description: 'Wysyła CV i odbiera wyniki jako strumień na żywo.' },
@@ -106,10 +106,9 @@ export const pl: Content = {
             'Zabezpieczenia oparte na JWT i cache produktów w Redis.',
             '26 klas testowych, w tym @WebMvcTest i @DataJpaTest.',
           ],
-          imageAlts: [
+          imageAlts: [],
+          posterAlt:
             'Wynik testu obciążenia: 600 równoczesnych zapytań o 100 sztuk, 100 rezerwacji, 500 odmów, brak nadsprzedaży.',
-            'Kod Java z ProductRepository: odczyt z pesymistyczną blokadą zapisu i zapytanie przywracające stan z wygasłych rezerwacji.',
-          ],
           nodes: {
             client: { label: 'Klient API', description: 'Wszystkie zapytania wysyła przez gateway.' },
             gateway: { label: 'api-gateway', description: 'Sprawdza dostęp i kieruje zapytania przez Spring Cloud Gateway.' },
@@ -135,9 +134,9 @@ export const pl: Content = {
             'Bez bazy danych: skrypty w Pythonie przygotowują statyczne pliki JSON i GeoJSON.',
           ],
           imageAlts: [
-            'Mapa Krakowa w Oswój Kraków pokolorowana według indeksu 15 minut, z panelem warstw i czatem asystenta po prawej.',
-            'Obszar 15 minut wokół jednego adresu w Oswój Kraków: indeks 67, pobliskie żłobki i przedszkola oraz czat asystenta.',
-            'Asystent Oswój Kraków odpowiada o numerze PESEL: termin i wymagane dokumenty z oficjalnej karty usługi.',
+            'Oswój Kraków na laptopie i telefonie: mapa miasta pokolorowana według indeksu 15 minut.',
+            'Oswój Kraków na laptopie i telefonie: obszar 15 minut wokół jednego adresu, indeks 67 i pobliskie żłobki.',
+            'Asystent Oswój Kraków na laptopie i telefonie odpowiada o numerze PESEL i podaje termin z oficjalnej karty usługi.',
           ],
           nodes: {
             browser: { label: 'Klient web', description: 'Czat i mapa po polsku, ukraińsku lub angielsku.' },
@@ -180,7 +179,7 @@ export const pl: Content = {
   contact: {
     badge: 'Kontakt',
     title: 'Napisz do mnie',
-    text: 'W sprawie stażu lub stanowiska junior w backendzie napisz e-mail albo odezwij się na LinkedIn.',
+    text: 'W sprawie stażu lub stanowiska junior napisz e-mail albo odezwij się na LinkedIn.',
     write: 'Napisz e-mail',
   },
 };

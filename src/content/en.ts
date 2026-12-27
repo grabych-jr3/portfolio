@@ -3,9 +3,9 @@ import type { Content } from './types';
 
 export const en: Content = {
   meta: {
-    title: 'Vladyslav Hrabovskyi | Java Backend Developer in Kraków',
+    title: 'Vladyslav Hrabovskyi | Software Engineer in Kraków',
     description:
-      'Java backend developer in Kraków working with Spring Boot and Apache Kafka. Open to an internship or junior role. Projects with architecture diagrams.',
+      'Software engineer in Kraków working mainly with Java and Spring Boot. Open to an internship or junior role. Projects with architecture diagrams.',
   },
   nav: {
     home: 'Home',
@@ -18,13 +18,13 @@ export const en: Content = {
   },
   hero: {
     greeting: "Hi, I'm Vlad",
-    lead: 'Java backend developer in Kraków building Spring Boot and Apache Kafka microservices. Open to an internship or a junior role.',
+    lead: 'Software engineer in Kraków working mainly with Java and Spring Boot. Open to an internship or a junior role.',
     cv: 'Download CV',
     copy: 'Copy email',
     copied: 'Email copied',
     card: {
-      role: 'Java Backend Developer',
-      bio: 'Computer Science student at UKEN who builds backends.',
+      role: 'Software Engineer',
+      bio: 'Computer Science student at UKEN who builds software.',
       contact: 'Contact me',
       photoAlt: 'Portrait of Vladyslav Hrabovskyi',
     },
@@ -32,7 +32,7 @@ export const en: Content = {
   about: {
     title: 'About',
     paragraphs: [
-      'I focus on event-driven microservices with Java, Spring Boot and Apache Kafka, and build backend systems end to end: architecture, databases, APIs, third-party integrations and features based on LLMs.',
+      "I'm a software engineer who builds applications end to end: architecture, databases, APIs, third-party integrations and features based on LLMs. I work mainly with Java and Spring Boot, and also build web apps with Next.js and TypeScript.",
       "As Team Lead, I planned and coordinated the work that took our team from idea to the final of the City of Kraków's Open Data App 2026.",
       'I speak Polish (C1), English (B2), Ukrainian (native) and Russian (C2).',
     ],
@@ -78,8 +78,8 @@ export const en: Content = {
             'GitLab CI/CD runs tests, builds Docker images and has a manual production deploy.',
           ],
           imageAlts: [
-            'Job Analyzer landing page: a headline about matching a resume to tech jobs, next to a sample list of three offers scored 92, 74 and 58.',
-            'Job Analyzer results with demo data: offers scored 92% and 81% against the uploaded CV, each with a short explanation.',
+            'Job Analyzer landing page on a laptop and a phone: a headline about matching a resume to tech jobs and a sample list of three offers scored 92, 74 and 58.',
+            'Job Analyzer results on a laptop and a phone, with sample offers scored 92% and 81% against the uploaded CV, each with a short explanation.',
           ],
           nodes: {
             browser: { label: 'Web client', description: 'Uploads the CV and receives results as a live stream.' },
@@ -106,10 +106,9 @@ export const en: Content = {
             'JWT security, and Redis caching for products.',
             '26 test classes, including @WebMvcTest and @DataJpaTest.',
           ],
-          imageAlts: [
+          imageAlts: [],
+          posterAlt:
             'Load test result: 600 concurrent requests for 100 items in stock, 100 reserved, 500 rejected, none oversold.',
-            'Java code of ProductRepository: a lookup with a pessimistic write lock and a query that returns stock from expired reservations.',
-          ],
           nodes: {
             client: { label: 'API client', description: 'Sends every request through the gateway.' },
             gateway: { label: 'api-gateway', description: 'Checks access and routes each request with Spring Cloud Gateway.' },
@@ -135,9 +134,9 @@ export const en: Content = {
             'No database: Python scripts prepare static JSON and GeoJSON files.',
           ],
           imageAlts: [
-            'Oswój Kraków map of the city coloured by the 15-minute index, with the layers panel and the assistant chat on the right.',
-            'Oswój Kraków 15-minute area around one address, with an index of 67, nearby nurseries and preschools, and the assistant chat.',
-            'Oswój Kraków assistant answering about getting a PESEL number, with the deadline and required documents from an official service card.',
+            'Oswój Kraków on a laptop and a phone: the city map coloured by the 15-minute index.',
+            'Oswój Kraków on a laptop and a phone: the 15-minute area around one address, with an index of 67 and nearby nurseries.',
+            'Oswój Kraków assistant on a laptop and a phone, answering about a PESEL number with the deadline from an official service card.',
           ],
           nodes: {
             browser: { label: 'Web client', description: 'Chat and map in Polish, Ukrainian or English.' },
@@ -180,7 +179,7 @@ export const en: Content = {
   contact: {
     badge: 'Contact',
     title: 'Get in touch',
-    text: 'Write to me by email or on LinkedIn about an internship or a junior backend role.',
+    text: 'Write to me by email or on LinkedIn about an internship or a junior role.',
     write: 'Write an email',
   },
 };

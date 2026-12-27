@@ -3,7 +3,7 @@ import { getContent, isLocale } from '@/content';
 import { SITE } from '@/content/site';
 import { LOCALES } from '@/content/types';
 
-export const alt = `${SITE.name}, Java Backend Developer`;
+export const alt = `${SITE.name}, Software Engineer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -47,7 +47,7 @@ const OpengraphImage = async ({ params }: { params: Promise<{ locale: string }> 
           {SITE.name}, {hero.card.role}
         </div>
         <div style={{ display: 'flex', marginTop: 32, fontSize: 30, color: '#a3a3a3' }}>
-          Kraków · Spring Boot · Apache Kafka
+          Kraków · Java · Spring Boot
         </div>
       </div>
     ),

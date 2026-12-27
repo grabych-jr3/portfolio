@@ -23,7 +23,7 @@ const Page = async ({ params }: { params: Promise<{ locale: string }> }) => {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: SITE.name,
-    jobTitle: 'Java Backend Developer',
+    jobTitle: 'Software Engineer',
     email: `mailto:${SITE.email}`,
     url: `${BASE_URL}/${locale}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Kraków', addressCountry: 'PL' },

@@ -29,6 +29,7 @@ interface ProjectBase {
   nodes: Omit<ArchNode, 'label' | 'description'>[];
   edges: ArchEdge[];
   images: Omit<ProjectImage, 'alt'>[];
+  poster?: Omit<ProjectImage, 'alt'>;
   video: string;
 }
 
@@ -42,6 +43,7 @@ export interface ProjectText {
   nodes: Record<string, NodeText>;
   /** One per image, in the same order. */
   imageAlts: string[];
+  posterAlt?: string;
 }
 
 const jobAnalyzer: ProjectBase = {
@@ -93,8 +95,8 @@ const jobAnalyzer: ProjectBase = {
     { from: 'analyzer', to: 'redis' },
   ],
   images: [
-    { src: '/projects/job-analyzer.webp', width: 1280, height: 800 },
-    { src: '/projects/job-analyzer-results.webp', width: 1280, height: 800 },
+    { src: '/projects/job-analyzer-devices.webp', width: 2000, height: 1250 },
+    { src: '/projects/job-analyzer-results-devices.webp', width: 2000, height: 1250 },
   ],
 };
 
@@ -147,10 +149,8 @@ const ecommerce: ProjectBase = {
     { from: 'payment', to: 'product' },
     { from: 'payment', to: 'stripe' },
   ],
-  images: [
-    { src: '/projects/scalable-e-commerce-load.webp', width: 1280, height: 800 },
-    { src: '/projects/scalable-e-commerce.webp', width: 1280, height: 800 },
-  ],
+  images: [],
+  poster: { src: '/projects/scalable-e-commerce-load.webp', width: 1280, height: 800 },
 };
 
 const oswoj: ProjectBase = {
@@ -178,9 +178,9 @@ const oswoj: ProjectBase = {
     { from: 'scripts', to: 'data' },
   ],
   images: [
-    { src: '/projects/oswoj-krakow-index.webp', width: 1600, height: 1000 },
-    { src: '/projects/oswoj-krakow.webp', width: 1600, height: 1000 },
-    { src: '/projects/oswoj-krakow-assistant.webp', width: 1600, height: 1000 },
+    { src: '/projects/oswoj-krakow-index-devices.webp', width: 2000, height: 1250 },
+    { src: '/projects/oswoj-krakow-devices.webp', width: 2000, height: 1250 },
+    { src: '/projects/oswoj-krakow-assistant-devices.webp', width: 2000, height: 1250 },
   ],
 };
 
@@ -227,7 +227,7 @@ const clearpath: ProjectBase = {
     { from: 'kafka', to: 'api', async: true },
     { from: 'vision', to: 'gemini' },
   ],
-  images: [{ src: '/projects/clearpath.webp', width: 1280, height: 800 }],
+  images: [{ src: '/projects/clearpath-devices.webp', width: 2000, height: 1250 }],
 };
 
 const BASES = [jobAnalyzer, ecommerce, oswoj, clearpath];
@@ -238,7 +238,7 @@ export const buildProjects = (
   texts: Record<ProjectSlug, ProjectText>,
   liveLabel: string,
 ): Project[] =>
-  BASES.map(({ slug, title, stack, links, nodes, edges, images, video }) => {
+  BASES.map(({ slug, title, stack, links, nodes, edges, images, poster, video }) => {
     const text = texts[slug as ProjectSlug];
     const labels: Record<LinkKey, string> = { github: 'GitHub', gitlab: 'GitLab', live: liveLabel, demo: 'Demo' };
 
@@ -258,6 +258,7 @@ export const buildProjects = (
         edges,
       },
       images: images.map((image, index) => ({ ...image, alt: text.imageAlts[index] ?? title })),
+      poster: poster && { ...poster, alt: text.posterAlt ?? title },
       video,
     };
   });

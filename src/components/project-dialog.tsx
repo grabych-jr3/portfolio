@@ -128,6 +128,7 @@ export const ProjectDialog = ({ project, labels, onClose }: ProjectDialogProps) 
                   alt={image.alt}
                   fill
                   sizes="(min-width: 896px) 830px, 100vw"
+                  quality={90}
                   className="object-contain"
                 />
                 {many && (

@@ -55,8 +55,10 @@ export interface Project {
   /** Names must match `SKILLS` where the technology is listed there, so skills can filter projects. */
   stack: string[];
   links: ProjectLink[];
-  /** The first image is the card cover, all of them form the dialog gallery. */
+  /** Dialog gallery, can be empty. The first image is the card cover unless there is a `poster`. */
   images: ProjectImage[];
+  /** Card cover for a project without gallery images. */
+  poster?: ProjectImage;
   /** Short silent loop that plays over the cover while the card is on screen. */
   video: string;
   architecture: Architecture;

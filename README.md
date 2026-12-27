@@ -1,6 +1,6 @@
 # Vladyslav Hrabovskyi: portfolio
 
-Personal portfolio of a Java backend developer in Kraków. It is a static site in English (`/en`) and Polish (`/pl`); `/` redirects to `/en`. It has a dark (default) and a light theme, a skill filter for projects, short video loops on the project cards, and project dialogs with screenshots and animated architecture diagrams.
+Personal portfolio of a software engineer in Kraków. It is a static site in English (`/en`) and Polish (`/pl`); `/` redirects to `/en`. It has a dark (default) and a light theme, a skill filter for projects, short video loops on the project cards, and project dialogs with screenshots and animated architecture diagrams.
 
 ## Stack
 
@@ -25,7 +25,7 @@ Open http://localhost:3000. Other scripts: `npm run build`, `npm start`, `npm ru
 | Name, email, profile links | `src/content/site.ts` |
 | Content shape | `src/content/types.ts` |
 
-Keep project order, node ids and image alt order the same in both languages. Stack names must match the names in `SKILLS` so the skill filter finds them. Project images and videos live in `public/projects`. Videos are silent 16:9 MP4 (H.264) loops; the first project image is shown until the video plays, and stays for visitors who prefer reduced motion.
+Keep project order, node ids and image alt order the same in both languages. Stack names must match the names in `SKILLS` so the skill filter finds them. Project images and videos live in `public/projects`. Videos are silent 16:9 MP4 (H.264) loops; the first project image (or `poster`, for a project without a gallery) is shown until the video plays, and stays for visitors who prefer reduced motion.
 
 ## Photo and CV
 
