@@ -1,41 +1,25 @@
-import type { ArchEdge, ArchNode, Project } from './types';
+import type { ArchEdge, ArchNode, Project, ProjectImage } from './types';
 
-export const MAIN_STACK = [
-  'Java',
-  'Spring Boot',
-  'Spring Security',
-  'Spring Cloud',
-  'Spring AI',
-  'Hibernate',
-  'Apache Kafka',
-  'PostgreSQL',
-  'Redis',
-  'Liquibase',
-  'Docker',
-  'GitLab CI/CD',
-  'Maven',
-  'JUnit 5',
-  'Mockito',
+export const SKILLS: { group: 'languages' | 'frameworks' | 'data' | 'tools'; items: string[] }[] = [
+  { group: 'languages', items: ['Java', 'SQL'] },
+  {
+    group: 'frameworks',
+    items: [
+      'Spring Boot',
+      'Spring Security',
+      'Spring MVC',
+      'Spring Data JPA',
+      'Spring Cloud',
+      'Spring AI',
+      'Hibernate',
+    ],
+  },
+  { group: 'data', items: ['PostgreSQL', 'MySQL', 'Redis', 'Apache Kafka', 'Liquibase'] },
+  { group: 'tools', items: ['Docker', 'GitLab CI/CD', 'Git', 'Maven', 'JUnit 5', 'Mockito', 'JMeter'] },
 ];
 
-export const STACK_ITEMS = {
-  languages: ['Java 17/21/25', 'SQL'],
-  frameworks: [
-    'Spring Boot',
-    'Spring Security',
-    'Spring MVC',
-    'Spring Data JPA',
-    'Spring Cloud',
-    'Spring AI',
-    'Hibernate',
-  ],
-  data: ['PostgreSQL', 'MySQL', 'Redis', 'Apache Kafka', 'Liquibase'],
-  tools: ['Docker', 'Docker Compose', 'Git', 'GitLab CI/CD', 'Maven'],
-  testing: ['JUnit 5', 'Mockito', 'JMeter'],
-};
-
 type NodeText = { label: string; description: string };
-type LinkKey = 'github' | 'gitlab' | 'live';
+type LinkKey = 'github' | 'gitlab' | 'live' | 'demo';
 
 interface ProjectBase {
   slug: string;
@@ -44,32 +28,42 @@ interface ProjectBase {
   links: { key: LinkKey; href: string }[];
   nodes: Omit<ArchNode, 'label' | 'description'>[];
   edges: ArchEdge[];
-  image?: Omit<NonNullable<Project['image']>, 'alt'>;
+  images: Omit<ProjectImage, 'alt'>[];
 }
 
 export interface ProjectText {
   tag: string;
+  dates: string;
   summary: string;
   role: string;
   description: string;
   highlights: string[];
   nodes: Record<string, NodeText>;
-  imageAlt?: string;
+  /** One per image, in the same order. */
+  imageAlts: string[];
 }
 
 const jobAnalyzer: ProjectBase = {
   slug: 'job-analyzer',
   title: 'Job Analyzer',
   stack: [
-    'Java 21',
-    'Spring Boot 4',
+    'Java',
+    'Spring Boot',
+    'Apache Kafka',
     'Spring AI',
-    'Kafka',
-    'Redis',
     'PostgreSQL',
-    'Liquibase',
+    'Redis',
+    'Spring Security',
     'Docker',
-    'GitLab CI',
+    'GitLab CI/CD',
+    'Liquibase',
+    'Spring Data JPA',
+    'Hibernate',
+    'Spring MVC',
+    'SQL',
+    'Maven',
+    'JUnit 5',
+    'Git',
   ],
   links: [{ key: 'gitlab', href: 'https://gitlab.com/grabych-jr3/job-analyzer' }],
   nodes: [
@@ -94,20 +88,32 @@ const jobAnalyzer: ProjectBase = {
     { from: 'kafka', to: 'api', async: true },
     { from: 'analyzer', to: 'gemini' },
   ],
+  images: [
+    { src: '/projects/job-analyzer.webp', width: 1280, height: 800 },
+    { src: '/projects/job-analyzer-search.webp', width: 1280, height: 800 },
+  ],
 };
 
 const ecommerce: ProjectBase = {
   slug: 'scalable-e-commerce',
   title: 'Scalable E-Commerce',
   stack: [
-    'Java 21',
+    'Java',
     'Spring Boot',
     'Spring Cloud',
-    'Spring Security',
     'PostgreSQL',
     'Redis',
+    'Spring Security',
     'Stripe',
-    'Docker Compose',
+    'Docker',
+    'Spring Data JPA',
+    'Hibernate',
+    'Spring MVC',
+    'SQL',
+    'Maven',
+    'JUnit 5',
+    'Mockito',
+    'Git',
   ],
   links: [{ key: 'github', href: 'https://github.com/grabych-jr3/Scalable-E-Commerce' }],
   nodes: [
@@ -135,12 +141,13 @@ const ecommerce: ProjectBase = {
     { from: 'payment', to: 'product' },
     { from: 'payment', to: 'stripe' },
   ],
+  images: [{ src: '/projects/scalable-e-commerce.webp', width: 1280, height: 800 }],
 };
 
 const oswoj: ProjectBase = {
   slug: 'oswoj-krakow',
   title: 'Oswój Kraków',
-  stack: ['Next.js', 'TypeScript', 'MapLibre', 'AI SDK', 'Python', 'Vercel'],
+  stack: ['Next.js', 'TypeScript', 'MapLibre', 'AI SDK', 'Python', 'Vercel', 'Git'],
   links: [
     { key: 'live', href: 'https://oswoj-krakow.vercel.app' },
     { key: 'github', href: 'https://github.com/grabych-jr3/oswoj-krakow' },
@@ -160,14 +167,36 @@ const oswoj: ProjectBase = {
     { from: 'sources', to: 'scripts' },
     { from: 'scripts', to: 'data' },
   ],
-  image: { src: '/projects/oswoj-krakow.webp', width: 1600, height: 1000 },
+  images: [
+    { src: '/projects/oswoj-krakow-index.webp', width: 1600, height: 1000 },
+    { src: '/projects/oswoj-krakow.webp', width: 1600, height: 1000 },
+    { src: '/projects/oswoj-krakow-assistant.webp', width: 1600, height: 1000 },
+  ],
 };
 
 const clearpath: ProjectBase = {
   slug: 'clearpath',
   title: 'ClearPath',
-  stack: ['Java 21', 'Spring Boot', 'Kafka', 'PostGIS', 'Flutter', 'FastAPI', 'Docker Compose'],
-  links: [{ key: 'github', href: 'https://github.com/grabych-jr3/hackaton-project' }],
+  stack: [
+    'Java',
+    'Spring Boot',
+    'Apache Kafka',
+    'PostGIS',
+    'Flutter',
+    'FastAPI',
+    'Spring Security',
+    'PostgreSQL',
+    'Spring MVC',
+    'SQL',
+    'Docker',
+    'JUnit 5',
+    'Mockito',
+    'Git',
+  ],
+  links: [
+    { key: 'demo', href: 'https://grabych-jr3.github.io/hackaton-project/' },
+    { key: 'github', href: 'https://github.com/grabych-jr3/hackaton-project' },
+  ],
   nodes: [
     { id: 'app', sub: 'Flutter', kind: 'client', x: 10, y: 50 },
     { id: 'api', sub: 'Spring Boot', kind: 'service', x: 34, y: 50 },
@@ -187,6 +216,7 @@ const clearpath: ProjectBase = {
     { from: 'kafka', to: 'api', async: true },
     { from: 'vision', to: 'gemini' },
   ],
+  images: [{ src: '/projects/clearpath.webp', width: 1280, height: 800 }],
 };
 
 const BASES = [jobAnalyzer, ecommerce, oswoj, clearpath];
@@ -197,14 +227,15 @@ export const buildProjects = (
   texts: Record<ProjectSlug, ProjectText>,
   liveLabel: string,
 ): Project[] =>
-  BASES.map(({ slug, title, stack, links, nodes, edges, image }) => {
+  BASES.map(({ slug, title, stack, links, nodes, edges, images }) => {
     const text = texts[slug as ProjectSlug];
-    const labels: Record<LinkKey, string> = { github: 'GitHub', gitlab: 'GitLab', live: liveLabel };
+    const labels: Record<LinkKey, string> = { github: 'GitHub', gitlab: 'GitLab', live: liveLabel, demo: 'Demo' };
 
     return {
       slug,
       title,
       tag: text.tag,
+      dates: text.dates,
       summary: text.summary,
       role: text.role,
       description: text.description,
@@ -215,6 +246,6 @@ export const buildProjects = (
         nodes: nodes.map((node) => ({ ...node, ...text.nodes[node.id] })),
         edges,
       },
-      image: image && { ...image, alt: text.imageAlt ?? title },
+      images: images.map((image, index) => ({ ...image, alt: text.imageAlts[index] ?? title })),
     };
   });

@@ -1,10 +1,10 @@
 # Vladyslav Hrabovskyi: portfolio
 
-Personal portfolio of a Java backend developer in Kraków. It is a static site in English (`/en`) and Polish (`/pl`); `/` redirects to `/en`. It shows selected projects with interactive architecture diagrams.
+Personal portfolio of a Java backend developer in Kraków. It is a static site in English (`/en`) and Polish (`/pl`); `/` redirects to `/en`. It has a light and a dark theme, a skill filter for projects, and project dialogs with screenshots and interactive architecture diagrams.
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, next-themes.
 
 ## Run locally
 
@@ -21,11 +21,11 @@ Open http://localhost:3000. Other scripts: `npm run build`, `npm start`, `npm ru
 |---|---|
 | English texts | `src/content/en.ts` |
 | Polish texts | `src/content/pl.ts` |
-| Project stacks, links, diagram nodes and edges | `src/content/shared.ts` |
+| Skills, project stacks, links, images, diagram nodes and edges | `src/content/shared.ts` |
 | Name, email, profile links | `src/content/site.ts` |
 | Content shape | `src/content/types.ts` |
 
-Keep project order and node ids the same in both languages.
+Keep project order, node ids and image alt order the same in both languages. Stack names must match the names in `SKILLS` so the skill filter finds them. Project images live in `public/projects`.
 
 ## Photo and CV
 
@@ -44,5 +44,5 @@ Canonical links, the sitemap and social previews use the production domain that 
 
 ## Credits
 
-- Layout adapted from the Hirael portfolio template by Mohammad Shehadeh (MIT, see `THIRD_PARTY_NOTICES.txt`).
+- Layout adapted from the Magic UI portfolio template by Dillion Verma (MIT, see `THIRD_PARTY_NOTICES.txt`).
 - Profile card inspired by Ravi Katiyar's Profile Card on 21st.dev.

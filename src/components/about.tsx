@@ -1,54 +1,31 @@
+import { GraduationCap } from 'lucide-react';
+
 import type { Content } from '@/content/types';
 
-import { SectionHeader } from './primitives';
-import { ProfileCard } from './profile-card';
+import { BlurFade } from './blur-fade';
 
-interface AboutProps {
-  content: Content['about'];
-  hasAvatar: boolean;
-}
+export const About = ({ content }: { content: Content['about'] }) => (
+  <section id="about" className="mx-auto w-full max-w-4xl px-6 py-7">
+    <BlurFade className="flex flex-col gap-4">
+      <h2 className="text-xl font-bold">{content.title}</h2>
+      <div className="space-y-3 leading-relaxed text-pretty text-muted-foreground">
+        {content.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+    </BlurFade>
 
-export const About = ({ content, hasAvatar }: AboutProps) => (
-  <section id="about" className="py-12 md:py-16">
-    <div className="mx-auto grid max-w-[1200px] gap-x-12 gap-y-8 px-6 md:px-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:px-16">
-      <div className="min-w-0">
-        <SectionHeader eyebrow={content.eyebrow} lead={content.lead} accent={content.accent} />
-        <div className="mt-5 max-w-2xl space-y-3 text-sm leading-6 text-muted sm:text-base sm:leading-7">
-          {content.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+    <BlurFade delay={0.1} className="mt-6 flex items-center gap-3">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-card shadow-sm ring-2 ring-border">
+        <GraduationCap aria-hidden="true" className="size-5" />
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <p className="leading-tight font-semibold">{content.education.school}</p>
+          <p className="mt-0.5 text-sm text-muted-foreground">{content.education.degree}</p>
         </div>
+        <p className="text-xs text-muted-foreground tabular-nums sm:text-right">{content.education.note}</p>
       </div>
-
-      <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-        <ProfileCard card={content.card} hasAvatar={hasAvatar} />
-      </div>
-
-      <div className="min-w-0">
-        <dl className="grid gap-x-8 border-t border-stroke sm:grid-cols-2">
-          {content.facts.map((fact) => (
-            <div key={fact.label} className="border-b border-stroke py-3">
-              <dt className="text-xs text-muted">{fact.label}</dt>
-              <dd className="mt-1 text-sm">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-6 space-y-3">
-          {content.stackGroups.map((group) => (
-            <div key={group.label} className="flex flex-col gap-2 sm:flex-row sm:gap-4">
-              <h3 className="shrink-0 text-xs text-muted sm:w-28 sm:pt-1.5">{group.label}</h3>
-              <ul className="flex flex-wrap items-start gap-2 self-start">
-                {group.items.map((item) => (
-                  <li key={item} className="rounded-full border border-stroke bg-surface px-3 py-1 text-xs">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+    </BlurFade>
   </section>
 );

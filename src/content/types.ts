@@ -33,45 +33,70 @@ export interface ProjectLink {
   href: string;
 }
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface Project {
   slug: string;
   title: string;
-  /** Short label above the title, e.g. "Open Data App 2026 finalist". */
+  /** Short badge, e.g. "Open Data App 2026 finalist". */
   tag: string;
-  /** One sentence for the card. */
+  dates: string;
+  /** One or two sentences for the card. */
   summary: string;
   role: string;
   /** Two or three sentences for the dialog. */
   description: string;
-  /** Three or four engineering points. */
   highlights: string[];
+  /** Names must match `SKILLS` where the technology is listed there, so skills can filter projects. */
   stack: string[];
   links: ProjectLink[];
+  /** The first image is the card cover, all of them form the dialog gallery. */
+  images: ProjectImage[];
   architecture: Architecture;
-  image?: { src: string; alt: string; width: number; height: number };
 }
 
 export interface Content {
   meta: { title: string; description: string };
-  nav: { home: string; work: string; about: string; contact: string; language: string };
+  nav: {
+    home: string;
+    skills: string;
+    work: string;
+    contact: string;
+    language: string;
+    theme: string;
+    skip: string;
+  };
   hero: {
-    eyebrow: string;
-    name: string;
-    /** Sentence split around the cycling word: `${rolePrefix} ${roles[i]} ${roleSuffix}`. */
-    rolePrefix: string;
-    roles: string[];
-    roleSuffix: string;
+    greeting: string;
     lead: string;
-    primaryCta: string;
-    secondaryCta: string;
+    cv: string;
+    copy: string;
+    copied: string;
+    card: { role: string; bio: string; contact: string; photoAlt: string };
+  };
+  about: { title: string; paragraphs: string[]; education: { school: string; degree: string; note: string } };
+  skills: {
+    title: string;
+    /** Tells the visitor that a skill filters the projects below. */
+    hint: string;
+    clear: string;
+    /** Contains `{count}` and `{skill}`. */
+    result: string;
+    none: string;
   };
   work: {
-    eyebrow: string;
-    lead: string;
-    accent: string;
+    badge: string;
+    title: string;
     subtext: string;
     open: string;
     close: string;
+    previous: string;
+    next: string;
     roleLabel: string;
     highlightsLabel: string;
     stackLabel: string;
@@ -79,22 +104,5 @@ export interface Content {
     architectureHint: string;
     projects: Project[];
   };
-  about: {
-    eyebrow: string;
-    lead: string;
-    accent: string;
-    paragraphs: string[];
-    facts: { label: string; value: string }[];
-    stackGroups: { label: string; items: string[] }[];
-    card: { role: string; bio: string; contact: string; photoAlt: string };
-  };
-  contact: {
-    eyebrow: string;
-    lead: string;
-    accent: string;
-    copy: string;
-    copied: string;
-    cv: string;
-    availability: string;
-  };
+  contact: { badge: string; title: string; text: string; write: string };
 }

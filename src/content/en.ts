@@ -1,4 +1,4 @@
-import { buildProjects, STACK_ITEMS } from './shared';
+import { buildProjects } from './shared';
 import type { Content } from './types';
 
 export const en: Content = {
@@ -7,38 +7,65 @@ export const en: Content = {
     description:
       'Java backend developer in Kraków working with Spring Boot and Apache Kafka. Open to an internship or junior role. Projects with architecture diagrams.',
   },
-  nav: { home: 'Home', work: 'Projects', about: 'About', contact: 'Contact', language: 'Language' },
+  nav: {
+    home: 'Home',
+    skills: 'Skills',
+    work: 'Projects',
+    contact: 'Contact',
+    language: 'Language',
+    theme: 'Toggle theme',
+    skip: 'Skip to content',
+  },
   hero: {
-    eyebrow: 'Open to internship and junior roles',
-    name: 'Vladyslav Hrabovskyi',
-    rolePrefix: 'A',
-    roles: [
-      'Java backend developer',
-      'Spring Boot developer',
-      'microservices builder',
-      'Computer Science student',
+    greeting: "Hi, I'm Vlad",
+    lead: 'Java backend developer in Kraków building Spring Boot and Apache Kafka microservices. Open to an internship or a junior role.',
+    cv: 'Download CV',
+    copy: 'Copy email',
+    copied: 'Email copied',
+    card: {
+      role: 'Java Backend Developer',
+      bio: 'Computer Science student at UKEN who builds backends.',
+      contact: 'Contact me',
+      photoAlt: 'Portrait of Vladyslav Hrabovskyi',
+    },
+  },
+  about: {
+    title: 'About',
+    paragraphs: [
+      'I am a third-year Computer Science student, focused on backend development.',
+      'I like working out how services talk to each other and what happens when one of them fails.',
     ],
-    roleSuffix: 'based in Kraków.',
-    lead: 'I build backend services with Java, Spring Boot and Apache Kafka. I am looking for an internship or a junior backend role.',
-    primaryCta: 'See projects',
-    secondaryCta: 'Get in touch',
+    education: {
+      school: 'UKEN (University of the National Education Commission, Krakow)',
+      degree: 'Computer Science',
+      note: '3rd year',
+    },
+  },
+  skills: {
+    title: 'Skills',
+    hint: 'Pick a skill to see the projects that use it.',
+    clear: 'Show all',
+    result: 'Projects using {skill}: {count}',
+    none: 'None of the projects shown here uses this one.',
   },
   work: {
-    eyebrow: 'Solo and team projects',
-    lead: 'Selected',
-    accent: 'projects',
-    subtext: 'Open a project to see how its parts talk to each other.',
+    badge: 'Projects',
+    title: 'Selected projects',
+    subtext: 'Open a project for screenshots, technical details and links.',
     open: 'View details',
     close: 'Close',
+    previous: 'Previous image',
+    next: 'Next image',
     roleLabel: 'Role',
     highlightsLabel: 'Engineering highlights',
     stackLabel: 'Stack',
     architectureLabel: 'Architecture',
-    architectureHint: 'Hover, focus or tap a node to see what it does.',
+    architectureHint: 'Select a part to see what it does.',
     projects: buildProjects(
       {
         'job-analyzer': {
           tag: 'Event-driven microservices',
+          dates: 'Aug 2026 - Dec 2026',
           summary: 'Upload a CV and get job offers from three Polish job boards, each scored against it.',
           role: 'Solo project',
           description:
@@ -48,6 +75,10 @@ export const en: Content = {
             'Scrapers run on Java 21 virtual threads. The analyzer scores offers in batches of up to 20.',
             'JWT auth and per-user rate limits by subscription tier, using Bucket4j on Redis.',
             'GitLab CI/CD runs tests, builds Docker images and has a manual production deploy.',
+          ],
+          imageAlts: [
+            'Job Analyzer landing page: a headline about matching a resume to tech jobs, next to a sample list of three offers scored 92, 74 and 58.',
+            'Job Analyzer search form with technology, experience level and work mode choices and a PDF resume upload, next to an empty live results panel.',
           ],
           nodes: {
             browser: { label: 'Browser', description: 'Uploads the CV and receives results as a live stream.' },
@@ -62,6 +93,7 @@ export const en: Content = {
         },
         'scalable-e-commerce': {
           tag: 'roadmap.sh brief',
+          dates: 'May 2026 - Jul 2026',
           summary: 'An online shop backend made of seven Spring services, with Stripe payments.',
           role: 'Solo project',
           description:
@@ -71,6 +103,9 @@ export const en: Content = {
             'Stripe Checkout with signed webhooks. Payment providers sit behind a strategy interface.',
             'JWT security, and Redis caching for products.',
             '26 test classes, including @WebMvcTest and @DataJpaTest.',
+          ],
+          imageAlts: [
+            'Java code of ProductRepository: a lookup with a pessimistic write lock and a query that returns stock from expired reservations.',
           ],
           nodes: {
             client: { label: 'Client', description: 'Sends every request through the gateway.' },
@@ -85,6 +120,7 @@ export const en: Content = {
         },
         'oswoj-krakow': {
           tag: 'Open Data App 2026 finalist',
+          dates: 'Oct 2026 - Nov 2026',
           summary: 'An assistant and a map for new Kraków residents, in Polish, Ukrainian and English.',
           role: 'Team Lead in a team of 3. I owned the Next.js app foundation, CI, the assistant chat and the "15-minute Kraków" map view.',
           description:
@@ -95,6 +131,11 @@ export const en: Content = {
             'A fallback chain of model providers.',
             'No database: Python scripts prepare static JSON and GeoJSON files.',
           ],
+          imageAlts: [
+            'Oswój Kraków map of the city coloured by the 15-minute index, with the layers panel and the assistant chat on the right.',
+            'Oswój Kraków 15-minute area around one address, with an index of 67, nearby nurseries and preschools, and the assistant chat.',
+            'Oswój Kraków assistant answering about getting a PESEL number, with the deadline and required documents from an official service card.',
+          ],
           nodes: {
             browser: { label: 'Browser', description: 'Chat and map in Polish, Ukrainian or English.' },
             app: { label: 'Web app', description: 'Next.js app with the assistant chat and the map view.' },
@@ -103,11 +144,10 @@ export const en: Content = {
             scripts: { label: 'Data scripts', description: 'Python scripts that turn the sources into static files.' },
             data: { label: 'Static files', description: 'JSON and GeoJSON that the app reads. There is no database.' },
           },
-          imageAlt:
-            'Oswój Kraków screen: a map with the area reachable within 15 minutes of an address, a panel with an index of 67 and nearby nurseries and preschools, and the assistant chat on the right.',
         },
         clearpath: {
           tag: 'HackYeah 2026',
+          dates: 'Oct 2026',
           summary: 'An accessibility and crowd map of Kraków for wheelchair and stroller users.',
           role: 'Team project',
           description:
@@ -116,6 +156,9 @@ export const en: Content = {
             'Java 21 and Spring Boot API with JWT, Flyway and PostGIS.',
             'Photo reports go through Kafka topics photo.submitted and photo.analyzed.',
             'Routes come from OpenRouteService. Crowd estimates use OpenStreetMap and GTFS.',
+          ],
+          imageAlts: [
+            'Three ClearPath phone screens: a map with places, accessibility details for Wawel Castle and a scanner that shows a dragon creature.',
           ],
           nodes: {
             app: { label: 'Mobile app', description: 'Flutter app for Android and web, with the map and the game.' },
@@ -131,41 +174,10 @@ export const en: Content = {
       'Live site',
     ),
   },
-  about: {
-    eyebrow: 'Studying Computer Science at UKEN',
-    lead: 'About',
-    accent: 'me',
-    paragraphs: [
-      'I am a third-year Computer Science student at UKEN, focused on backend development with Java, Spring Boot and Apache Kafka.',
-      'I like working out how services talk to each other and what happens when one of them fails. I am open to an internship or a junior backend role in Kraków.',
-    ],
-    facts: [
-      { label: 'Location', value: 'Kraków, Poland' },
-      { label: 'Studies', value: 'Computer Science, UKEN, 3rd year' },
-      { label: 'Focus', value: 'Java, Spring Boot, Apache Kafka' },
-      { label: 'Looking for', value: 'Internship or junior backend role' },
-    ],
-    stackGroups: [
-      { label: 'Languages', items: STACK_ITEMS.languages },
-      { label: 'Frameworks', items: STACK_ITEMS.frameworks },
-      { label: 'Data and messaging', items: STACK_ITEMS.data },
-      { label: 'Tools', items: STACK_ITEMS.tools },
-      { label: 'Testing', items: STACK_ITEMS.testing },
-    ],
-    card: {
-      role: 'Java Backend Developer',
-      bio: 'Spring Boot and Kafka, based in Kraków.',
-      contact: 'Contact me',
-      photoAlt: 'Portrait of Vladyslav Hrabovskyi',
-    },
-  },
   contact: {
-    eyebrow: 'Open to internship and junior roles',
-    lead: "Let's",
-    accent: 'talk',
-    copy: 'Copy email',
-    copied: 'Email copied',
-    cv: 'Download CV',
-    availability: 'Based in Kraków and open to an internship or junior backend role.',
+    badge: 'Contact',
+    title: 'Get in touch',
+    text: 'Write to me by email or on LinkedIn about an internship or a junior backend role.',
+    write: 'Write an email',
   },
 };

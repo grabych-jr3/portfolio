@@ -7,7 +7,7 @@ import Image from 'next/image';
 import type { Content } from '@/content/types';
 import { SITE } from '@/content/site';
 
-import { BrandIcon } from './primitives';
+import { BrandIcon, ButtonLink } from './primitives';
 
 const SPRING = { stiffness: 180, damping: 20 };
 const MAX_TILT = 10;
@@ -19,7 +19,7 @@ const SOCIALS = [
 ] as const;
 
 interface ProfileCardProps {
-  card: Content['about']['card'];
+  card: Content['hero']['card'];
   hasAvatar: boolean;
 }
 
@@ -38,7 +38,7 @@ export const ProfileCard = ({ card, hasAvatar }: ProfileCardProps) => {
   const buttonZ = useTransform(lift, [0, 1], [0, 30]);
   const glareX = useTransform(x, [0, 1], [0, 100]);
   const glareY = useTransform(y, [0, 1], [0, 100]);
-  const glare = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgb(255 255 255 / 0.75), transparent 55%)`;
+  const glare = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgb(160 160 160 / 0.16), transparent 55%)`;
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reduceMotion || e.pointerType !== 'mouse' || !window.matchMedia('(pointer: fine)').matches) return;
@@ -55,15 +55,15 @@ export const ProfileCard = ({ card, hasAvatar }: ProfileCardProps) => {
   };
 
   return (
-    <div onPointerMove={handleMove} onPointerLeave={reset} className="mx-auto w-full max-w-sm [perspective:1000px]">
+    <div onPointerMove={handleMove} onPointerLeave={reset} className="w-full [perspective:1000px]">
       <motion.div
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        className="relative flex flex-col items-center rounded-3xl bg-text px-7 py-8 text-center text-bg shadow-2xl shadow-black/40"
+        className="relative flex flex-col items-center rounded-xl border bg-card px-6 py-6 text-center shadow-lg shadow-black/5 dark:shadow-black/30"
       >
         <motion.span
           aria-hidden="true"
           style={{ background: glare, opacity: lift }}
-          className="pointer-events-none absolute inset-0 rounded-3xl"
+          className="pointer-events-none absolute inset-0 rounded-xl"
         />
 
         <motion.div style={{ z: avatarZ }} className="relative">
@@ -71,30 +71,29 @@ export const ProfileCard = ({ card, hasAvatar }: ProfileCardProps) => {
             <Image
               src="/avatar.jpg"
               alt={card.photoAlt}
-              width={112}
-              height={112}
-              className="size-28 rounded-full object-cover ring-4 ring-white"
+              width={96}
+              height={96}
+              preload
+              className="size-24 rounded-full border object-cover ring-4 ring-muted"
             />
           ) : (
             <span
               role="img"
               aria-label={SITE.name}
-              className="flex size-28 items-center justify-center rounded-full bg-bg ring-4 ring-white"
+              className="flex size-24 items-center justify-center rounded-full border bg-muted text-3xl font-semibold tracking-tighter ring-4 ring-muted"
             >
-              <span aria-hidden="true" className="flex size-24 items-center justify-center rounded-full border border-accent/40">
-                <span className="pr-1 font-display text-4xl text-accent italic">{SITE.initials}</span>
-              </span>
+              <span aria-hidden="true">{SITE.initials}</span>
             </span>
           )}
         </motion.div>
 
-        <h3 className="relative mt-5 text-xl font-bold tracking-tight">{SITE.name}</h3>
-        <p className="relative mt-1 text-sm font-medium text-bg/70">{card.role}</p>
-        <p className="relative mt-3 text-sm leading-6 text-bg/70">{card.bio}</p>
+        <p className="relative mt-4 text-lg font-semibold tracking-tight whitespace-nowrap">{SITE.name}</p>
+        <p className="relative mt-0.5 text-sm font-medium text-muted-foreground">{card.role}</p>
+        <p className="relative mt-2 text-sm leading-6 text-pretty text-muted-foreground">{card.bio}</p>
 
-        <hr className="relative my-5 w-full border-bg/10" />
+        <hr className="relative my-4 w-full" />
 
-        <ul className="relative flex gap-3">
+        <ul className="relative flex gap-2">
           {SOCIALS.map((social) => (
             <li key={social.name}>
               <a
@@ -102,7 +101,7 @@ export const ProfileCard = ({ card, hasAvatar }: ProfileCardProps) => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={social.label}
-                className="flex size-11 items-center justify-center rounded-full border border-bg/15 bg-white transition-colors hover:bg-bg hover:text-text focus-visible:outline-bg"
+                className="flex size-10 items-center justify-center rounded-full border bg-card text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <BrandIcon name={social.name} className="size-4" />
               </a>
@@ -110,14 +109,11 @@ export const ProfileCard = ({ card, hasAvatar }: ProfileCardProps) => {
           ))}
         </ul>
 
-        <motion.div style={{ z: buttonZ }} className="relative mt-5">
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 rounded-full bg-bg px-6 py-3 text-sm font-medium text-text transition-colors hover:bg-raised focus-visible:outline-bg"
-          >
+        <motion.div style={{ z: buttonZ }} className="relative mt-4 w-full">
+          <ButtonLink href="#contact" className="w-full">
             {card.contact}
             <ArrowUpRight aria-hidden="true" className="size-4" />
-          </a>
+          </ButtonLink>
         </motion.div>
       </motion.div>
     </div>

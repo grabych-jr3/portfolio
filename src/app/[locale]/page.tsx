@@ -3,17 +3,14 @@ import { join } from 'node:path';
 import { notFound } from 'next/navigation';
 import { About } from '@/components/about';
 import { Contact } from '@/components/contact';
+import { Header } from '@/components/header';
 import { Hero } from '@/components/hero';
-import { Marquee } from '@/components/marquee';
 import { MotionProvider } from '@/components/motion-provider';
-import { Navbar } from '@/components/navbar';
-import { Work } from '@/components/work';
+import { Showcase } from '@/components/showcase';
 import { getContent, isLocale } from '@/content';
-import { MAIN_STACK } from '@/content/shared';
+import { SKILLS } from '@/content/shared';
 import { SITE } from '@/content/site';
 import { BASE_URL } from '@/lib/base-url';
-
-const SKIP_LABEL = { en: 'Skip to content', pl: 'Przejdź do treści' };
 
 const hasPublicFile = (name: string) => existsSync(join(process.cwd(), 'public', name));
 
@@ -30,7 +27,7 @@ const Page = async ({ params }: { params: Promise<{ locale: string }> }) => {
     email: `mailto:${SITE.email}`,
     url: `${BASE_URL}/${locale}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Kraków', addressCountry: 'PL' },
-    knowsAbout: MAIN_STACK,
+    knowsAbout: SKILLS.flatMap((group) => group.items),
     sameAs: [SITE.github, SITE.gitlab, SITE.linkedin],
   };
 
@@ -42,18 +39,17 @@ const Page = async ({ params }: { params: Promise<{ locale: string }> }) => {
       />
       <a
         href="#content"
-        className="sr-only rounded-full bg-accent px-4 py-2 text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100]"
+        className="sr-only rounded-full bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100]"
       >
-        {SKIP_LABEL[locale]}
+        {content.nav.skip}
       </a>
-      <Navbar content={content.nav} locale={locale} />
+      <Header content={content.nav} locale={locale} />
       <main id="content" tabIndex={-1}>
-        <Hero content={content.hero} />
-        <Work content={content.work} />
-        <Marquee items={MAIN_STACK} />
-        <About content={content.about} hasAvatar={hasPublicFile('avatar.jpg')} />
+        <Hero content={content.hero} hasAvatar={hasPublicFile('avatar.jpg')} hasCv={hasPublicFile('cv.pdf')} />
+        <About content={content.about} />
+        <Showcase skills={content.skills} work={content.work} />
+        <Contact content={content.contact} copy={content.hero.copy} copied={content.hero.copied} />
       </main>
-      <Contact content={content.contact} hasCv={hasPublicFile('cv.pdf')} />
     </MotionProvider>
   );
 };

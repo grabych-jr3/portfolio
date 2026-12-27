@@ -1,4 +1,4 @@
-import { buildProjects, STACK_ITEMS } from './shared';
+import { buildProjects } from './shared';
 import type { Content } from './types';
 
 export const pl: Content = {
@@ -7,38 +7,65 @@ export const pl: Content = {
     description:
       'Java backend developer z Krakowa: Spring Boot i Apache Kafka. Szukam stażu lub stanowiska junior. Projekty ze schematami architektury.',
   },
-  nav: { home: 'Start', work: 'Projekty', about: 'O mnie', contact: 'Kontakt', language: 'Język' },
+  nav: {
+    home: 'Start',
+    skills: 'Umiejętności',
+    work: 'Projekty',
+    contact: 'Kontakt',
+    language: 'Język',
+    theme: 'Zmień motyw',
+    skip: 'Przejdź do treści',
+  },
   hero: {
-    eyebrow: 'Szukam stażu lub stanowiska junior',
-    name: 'Vladyslav Hrabovskyi',
-    rolePrefix: 'Jestem',
-    roles: [
-      'backend developerem Java',
-      'developerem Spring Boot',
-      'twórcą mikroserwisów',
-      'studentem informatyki',
+    greeting: 'Cześć, jestem Vlad',
+    lead: 'Java backend developer z Krakowa. Buduję mikroserwisy w Spring Boot i Apache Kafka. Szukam stażu lub stanowiska junior.',
+    cv: 'Pobierz CV',
+    copy: 'Kopiuj e-mail',
+    copied: 'Skopiowano e-mail',
+    card: {
+      role: 'Java Backend Developer',
+      bio: 'Student informatyki na UKEN, buduję backendy.',
+      contact: 'Kontakt',
+      photoAlt: 'Zdjęcie: Vladyslav Hrabovskyi',
+    },
+  },
+  about: {
+    title: 'O mnie',
+    paragraphs: [
+      'Studiuję informatykę, jestem na trzecim roku. Skupiam się na backendzie.',
+      'Lubię rozpracowywać, jak serwisy się komunikują i co się dzieje, gdy któryś z nich zawiedzie.',
     ],
-    roleSuffix: 'z Krakowa.',
-    lead: 'Buduję usługi backendowe w Javie, Spring Boot i Apache Kafka. Szukam stażu lub stanowiska junior w backendzie.',
-    primaryCta: 'Zobacz projekty',
-    secondaryCta: 'Napisz do mnie',
+    education: {
+      school: 'UKEN (Uniwersytet Komisji Edukacji Narodowej w Krakowie)',
+      degree: 'Informatyka',
+      note: '3. rok',
+    },
+  },
+  skills: {
+    title: 'Umiejętności',
+    hint: 'Wybierz umiejętność, aby zobaczyć projekty, które z niej korzystają.',
+    clear: 'Pokaż wszystkie',
+    result: 'Projekty z technologią {skill}: {count}',
+    none: 'Żaden z pokazanych tu projektów z niej nie korzysta.',
   },
   work: {
-    eyebrow: 'Projekty własne i zespołowe',
-    lead: 'Wybrane',
-    accent: 'projekty',
-    subtext: 'Otwórz projekt i zobacz, jak komunikują się jego elementy.',
+    badge: 'Projekty',
+    title: 'Wybrane projekty',
+    subtext: 'Otwórz projekt, aby zobaczyć zrzuty ekranu, szczegóły techniczne i linki.',
     open: 'Szczegóły',
     close: 'Zamknij',
+    previous: 'Poprzedni obraz',
+    next: 'Następny obraz',
     roleLabel: 'Rola',
     highlightsLabel: 'Rozwiązania techniczne',
     stackLabel: 'Stack',
     architectureLabel: 'Architektura',
-    architectureHint: 'Najedź, ustaw fokus lub dotknij węzła, aby zobaczyć, co robi.',
+    architectureHint: 'Wybierz element, aby zobaczyć, co robi.',
     projects: buildProjects(
       {
         'job-analyzer': {
           tag: 'Mikroserwisy i Kafka',
+          dates: 'sie 2026 - gru 2026',
           summary: 'Wgrywasz CV i dostajesz oferty z trzech polskich portali pracy, każdą z oceną dopasowania.',
           role: 'Projekt solo',
           description:
@@ -48,6 +75,10 @@ export const pl: Content = {
             'Scrapery działają na wirtualnych wątkach Javy 21. Analyzer ocenia oferty w paczkach do 20 sztuk.',
             'Uwierzytelnianie JWT i limity zapytań na użytkownika zależne od planu, na Bucket4j i Redis.',
             'GitLab CI/CD uruchamia testy, buduje obrazy Docker i pozwala ręcznie wdrożyć produkcję.',
+          ],
+          imageAlts: [
+            'Strona główna Job Analyzer: nagłówek o dopasowaniu CV do ofert IT i przykładowa lista trzech ofert z ocenami 92, 74 i 58.',
+            'Formularz wyszukiwania Job Analyzer z wyborem technologii, poziomu i trybu pracy oraz wgrywaniem CV w PDF, obok pusty panel wyników na żywo.',
           ],
           nodes: {
             browser: { label: 'Klient', description: 'Wysyła CV i odbiera wyniki jako strumień na żywo.' },
@@ -62,6 +93,7 @@ export const pl: Content = {
         },
         'scalable-e-commerce': {
           tag: 'Zadanie z roadmap.sh',
+          dates: 'maj 2026 - lip 2026',
           summary: 'Backend sklepu internetowego z siedmiu serwisów Spring, z płatnościami Stripe.',
           role: 'Projekt solo',
           description:
@@ -71,6 +103,9 @@ export const pl: Content = {
             'Stripe Checkout z podpisanymi webhookami. Dostawcy płatności są za interfejsem strategii.',
             'Zabezpieczenia oparte na JWT i cache produktów w Redis.',
             '26 klas testowych, w tym @WebMvcTest i @DataJpaTest.',
+          ],
+          imageAlts: [
+            'Kod Java z ProductRepository: odczyt z pesymistyczną blokadą zapisu i zapytanie przywracające stan z wygasłych rezerwacji.',
           ],
           nodes: {
             client: { label: 'Klient', description: 'Wszystkie zapytania wysyła przez gateway.' },
@@ -85,6 +120,7 @@ export const pl: Content = {
         },
         'oswoj-krakow': {
           tag: 'Finał Open Data App 2026',
+          dates: 'paź 2026 - lis 2026',
           summary: 'Asystent i mapa dla nowych mieszkańców Krakowa po polsku, ukraińsku i angielsku.',
           role: 'Team Lead w 3-osobowym zespole. Po mojej stronie: fundament aplikacji Next.js, CI, czat asystenta i widok mapy „Kraków w 15 minut”.',
           description:
@@ -95,6 +131,11 @@ export const pl: Content = {
             'Łańcuch zapasowych dostawców modeli.',
             'Bez bazy danych: skrypty w Pythonie przygotowują statyczne pliki JSON i GeoJSON.',
           ],
+          imageAlts: [
+            'Mapa Krakowa w Oswój Kraków pokolorowana według indeksu 15 minut, z panelem warstw i czatem asystenta po prawej.',
+            'Obszar 15 minut wokół jednego adresu w Oswój Kraków: indeks 67, pobliskie żłobki i przedszkola oraz czat asystenta.',
+            'Asystent Oswój Kraków odpowiada o numerze PESEL: termin i wymagane dokumenty z oficjalnej karty usługi.',
+          ],
           nodes: {
             browser: { label: 'Klient', description: 'Czat i mapa po polsku, ukraińsku lub angielsku.' },
             app: { label: 'Aplikacja', description: 'Aplikacja Next.js z czatem asystenta i widokiem mapy.' },
@@ -103,11 +144,10 @@ export const pl: Content = {
             scripts: { label: 'Skrypty', description: 'Skrypty w Pythonie zamieniają źródła w statyczne pliki.' },
             data: { label: 'Pliki statyczne', description: 'JSON i GeoJSON czytane przez aplikację. Nie ma bazy danych.' },
           },
-          imageAlt:
-            'Ekran Oswój Kraków: mapa z obszarem w zasięgu 15 minut od adresu, panel z indeksem 67 oraz pobliskimi żłobkami i przedszkolami, po prawej czat asystenta.',
         },
         clearpath: {
           tag: 'HackYeah 2026',
+          dates: 'paź 2026',
           summary: 'Mapa dostępności i tłoku w Krakowie dla osób na wózkach i z wózkami dziecięcymi.',
           role: 'Projekt zespołowy',
           description:
@@ -116,6 +156,9 @@ export const pl: Content = {
             'API w Java 21 i Spring Boot z JWT, Flyway i PostGIS.',
             'Zgłoszenia ze zdjęciami przechodzą przez topiki Kafki photo.submitted i photo.analyzed.',
             'Trasy z OpenRouteService. Szacowanie tłoku na danych OpenStreetMap i GTFS.',
+          ],
+          imageAlts: [
+            'Trzy ekrany telefonu z ClearPath: mapa z miejscami, informacje o dostępności Zamku na Wawelu i skaner ze stworkiem smokiem.',
           ],
           nodes: {
             app: { label: 'Aplikacja', description: 'Aplikacja Flutter na Androida i web, z mapą i grą.' },
@@ -131,41 +174,10 @@ export const pl: Content = {
       'Wersja live',
     ),
   },
-  about: {
-    eyebrow: 'Studiuję informatykę na UKEN',
-    lead: 'O',
-    accent: 'mnie',
-    paragraphs: [
-      'Studiuję informatykę na UKEN, jestem na trzecim roku. Skupiam się na backendzie: Java, Spring Boot i Apache Kafka.',
-      'Lubię rozpracowywać, jak serwisy się komunikują i co się dzieje, gdy któryś z nich zawiedzie. Szukam stażu lub stanowiska junior w backendzie w Krakowie.',
-    ],
-    facts: [
-      { label: 'Lokalizacja', value: 'Kraków, Polska' },
-      { label: 'Studia', value: 'Informatyka, UKEN, 3. rok' },
-      { label: 'Specjalizacja', value: 'Java, Spring Boot, Apache Kafka' },
-      { label: 'Szukam', value: 'Stażu lub stanowiska junior w backendzie' },
-    ],
-    stackGroups: [
-      { label: 'Języki', items: STACK_ITEMS.languages },
-      { label: 'Frameworki', items: STACK_ITEMS.frameworks },
-      { label: 'Dane i komunikaty', items: STACK_ITEMS.data },
-      { label: 'Narzędzia', items: STACK_ITEMS.tools },
-      { label: 'Testy', items: STACK_ITEMS.testing },
-    ],
-    card: {
-      role: 'Java Backend Developer',
-      bio: 'Spring Boot i Kafka, Kraków.',
-      contact: 'Kontakt',
-      photoAlt: 'Zdjęcie: Vladyslav Hrabovskyi',
-    },
-  },
   contact: {
-    eyebrow: 'Szukam stażu lub stanowiska junior',
-    lead: 'Porozmawiajmy',
-    accent: 'o pracy',
-    copy: 'Kopiuj e-mail',
-    copied: 'Skopiowano e-mail',
-    cv: 'Pobierz CV',
-    availability: 'Mieszkam w Krakowie i szukam stażu lub stanowiska junior w backendzie.',
+    badge: 'Kontakt',
+    title: 'Napisz do mnie',
+    text: 'W sprawie stażu lub stanowiska junior w backendzie napisz e-mail albo odezwij się na LinkedIn.',
+    write: 'Napisz e-mail',
   },
 };

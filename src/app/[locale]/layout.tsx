@@ -1,21 +1,17 @@
 import type { Metadata } from 'next';
-import { Instrument_Serif, Inter } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { ThemeProvider } from '@/components/theme-provider';
 import { getContent, isLocale } from '@/content';
 import { SITE } from '@/content/site';
 import { LOCALES } from '@/content/types';
 import { BASE_URL } from '@/lib/base-url';
 import '../globals.css';
 
-const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter' });
+const geist = Geist({ subsets: ['latin', 'latin-ext'], variable: '--font-geist' });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin', 'latin-ext'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-instrument-serif',
-});
+const geistMono = Geist_Mono({ subsets: ['latin', 'latin-ext'], variable: '--font-geist-mono' });
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -55,8 +51,10 @@ const LocaleLayout = async ({ children, params }: Props & { children: ReactNode 
   if (!isLocale(locale)) notFound();
 
   return (
-    <html lang={locale} className={`${inter.variable} ${instrumentSerif.variable}`}>
-      <body className="font-sans">{children}</body>
+    <html lang={locale} className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <body className="font-sans">
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 };

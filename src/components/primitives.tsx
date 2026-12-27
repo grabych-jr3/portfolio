@@ -1,65 +1,10 @@
 'use client';
 
-import type { AnchorHTMLAttributes, ReactNode } from 'react';
-import { MotionConfig, motion } from 'motion/react';
+import { useEffect, useState, type AnchorHTMLAttributes, type ReactNode } from 'react';
+import { Check, Copy } from 'lucide-react';
 
+import { SITE } from '@/content/site';
 import { cn } from '@/lib/utils';
-
-interface SectionHeaderProps {
-  eyebrow: string;
-  lead: string;
-  accent: string;
-  subtext?: string;
-  className?: string;
-}
-
-export const SectionHeader = ({ eyebrow, lead, accent, subtext, className }: SectionHeaderProps) => (
-  <MotionConfig reducedMotion="user">
-    {/* Only the position animates, so the text stays readable before hydration. */}
-    <motion.div
-      initial={{ y: 24 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-      className={className}
-    >
-      <div className="flex items-center gap-3">
-        <span aria-hidden="true" className="h-px w-8 bg-stroke" />
-        <span className="text-xs tracking-[0.15em] text-muted uppercase sm:tracking-[0.3em]">{eyebrow}</span>
-      </div>
-      <h2 className="mt-5 max-w-2xl text-3xl leading-[1.05] font-medium tracking-tight sm:text-4xl lg:text-5xl">
-        {lead} <span className="font-display font-normal italic">{accent}</span>
-      </h2>
-      {subtext ? <p className="mt-4 max-w-md text-sm text-muted sm:text-base">{subtext}</p> : null}
-    </motion.div>
-  </MotionConfig>
-);
-
-interface RingLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  href: string;
-  children: ReactNode;
-  variant?: 'solid' | 'outline';
-}
-
-export const RingLink = ({ href, children, variant = 'outline', className, ...anchorProps }: RingLinkProps) => {
-  const external = /^https?:\/\//.test(href);
-
-  return (
-    <a
-      href={href}
-      target={external ? '_blank' : undefined}
-      rel={external ? 'noreferrer' : undefined}
-      className={cn(
-        'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-6 py-2.5 text-sm ring-accent ring-offset-bg transition-shadow duration-200 hover:ring-1 hover:ring-offset-4',
-        variant === 'solid' ? 'border-text bg-text text-bg' : 'border-stroke bg-bg/70 text-text',
-        className,
-      )}
-      {...anchorProps}
-    >
-      {children}
-    </a>
-  );
-};
 
 const BRAND_PATHS = {
   github:
@@ -80,3 +25,91 @@ export const BrandIcon = ({ name, className }: BrandIconProps) => (
     <path d={BRAND_PATHS[name]} />
   </svg>
 );
+
+export const SectionBadge = ({ children }: { children: ReactNode }) => (
+  <div className="flex w-full items-center">
+    <span aria-hidden="true" className="h-px flex-1 bg-linear-to-r from-transparent to-border" />
+    <span className="rounded-xl border bg-primary px-4 py-1 text-sm font-medium text-primary-foreground">
+      {children}
+    </span>
+    <span aria-hidden="true" className="h-px flex-1 bg-linear-to-l from-transparent to-border" />
+  </div>
+);
+
+const BUTTON_BASE =
+  'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition-[background-color,translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md';
+
+const BUTTON_VARIANTS = {
+  solid: 'border-primary bg-primary text-primary-foreground',
+  outline: 'bg-card text-foreground hover:bg-muted',
+} as const;
+
+interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  href: string;
+  variant?: keyof typeof BUTTON_VARIANTS;
+}
+
+export const ButtonLink = ({ href, variant = 'solid', className, children, ...anchorProps }: ButtonLinkProps) => {
+  const external = /^https?:\/\//.test(href);
+
+  return (
+    <a
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noreferrer' : undefined}
+      className={cn(BUTTON_BASE, BUTTON_VARIANTS[variant], className)}
+      {...anchorProps}
+    >
+      {children}
+    </a>
+  );
+};
+
+interface CopyEmailButtonProps {
+  copy: string;
+  copied: string;
+  className?: string;
+}
+
+export const CopyEmailButton = ({ copy, copied, className }: CopyEmailButtonProps) => {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+
+  useEffect(() => {
+    if (status === 'idle') return;
+    // The failed state shows the address itself, so it stays longer to be copied by hand.
+    const timer = window.setTimeout(() => setStatus('idle'), status === 'failed' ? 8000 : 2000);
+
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE.email);
+      setStatus('copied');
+    } catch {
+      setStatus('failed');
+    }
+  };
+
+  const done = status === 'copied';
+  const label = status === 'failed' ? SITE.email : done ? copied : copy;
+
+  return (
+    <>
+      <button type="button" onClick={handleCopy} className={cn(BUTTON_BASE, BUTTON_VARIANTS.outline, className)}>
+        <span aria-hidden="true" className="relative size-4 shrink-0">
+          <Copy
+            className={cn('absolute inset-0 size-4 transition duration-300', done && 'scale-50 -rotate-45 opacity-0')}
+          />
+          <Check
+            className={cn('absolute inset-0 size-4 transition duration-300', !done && 'scale-50 rotate-45 opacity-0')}
+          />
+        </span>
+        <span className={cn(status === 'failed' && 'break-all select-all')}>{label}</span>
+      </button>
+      <span aria-live="polite" className="sr-only">
+        {status === 'idle' ? '' : label}
+      </span>
+    </>
+  );
+};
