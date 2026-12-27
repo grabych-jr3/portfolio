@@ -48,7 +48,12 @@ const Page = async ({ params }: { params: Promise<{ locale: string }> }) => {
         <Hero content={content.hero} hasAvatar={hasPublicFile('avatar.jpg')} hasCv={hasPublicFile('cv.pdf')} />
         <About content={content.about} />
         <Showcase skills={content.skills} work={content.work} />
-        <Contact content={content.contact} copy={content.hero.copy} copied={content.hero.copied} />
+        <Contact
+          content={content.contact}
+          copy={content.hero.copy}
+          copied={content.hero.copied}
+          cv={hasPublicFile('cv.pdf') ? content.hero.cv : null}
+        />
       </main>
     </MotionProvider>
   );

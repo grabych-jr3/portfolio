@@ -1,4 +1,4 @@
-import { Mail } from 'lucide-react';
+import { FileText, Mail } from 'lucide-react';
 
 import { SITE } from '@/content/site';
 import type { Content } from '@/content/types';
@@ -11,9 +11,11 @@ interface ContactProps {
   content: Content['contact'];
   copy: string;
   copied: string;
+  /** Label of the CV button, or null when there is no CV file. */
+  cv: string | null;
 }
 
-export const Contact = ({ content, copy, copied }: ContactProps) => (
+export const Contact = ({ content, copy, copied, cv }: ContactProps) => (
   <section id="contact" className="mx-auto flex min-h-[45svh] w-full max-w-4xl flex-col px-6 pt-10 pb-6">
     <BlurFade className="flex flex-1 flex-col">
       <div className="relative flex flex-1 flex-col items-center justify-center rounded-xl border px-6 py-12 text-center">
@@ -30,6 +32,12 @@ export const Contact = ({ content, copy, copied }: ContactProps) => (
               <Mail aria-hidden="true" className="size-4" />
               {content.write}
             </ButtonLink>
+            {cv ? (
+              <ButtonLink href="/cv.pdf" target="_blank" rel="noreferrer" variant="outline">
+                <FileText aria-hidden="true" className="size-4" />
+                {cv}
+              </ButtonLink>
+            ) : null}
             <CopyEmailButton copy={copy} copied={copied} />
             <ButtonLink href={SITE.linkedin} variant="outline">
               <BrandIcon name="linkedin" />
