@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react';
+import { FileText } from 'lucide-react';
 
 import type { Content } from '@/content/types';
 
@@ -26,8 +26,8 @@ export const Hero = ({ content, hasAvatar, hasCv }: HeroProps) => (
           <p className="mt-5 max-w-xl text-lg text-pretty text-muted-foreground">{content.lead}</p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             {hasCv ? (
-              <ButtonLink href="/cv.pdf" download>
-                <Download aria-hidden="true" className="size-4" />
+              <ButtonLink href="/cv.pdf" target="_blank" rel="noreferrer">
+                <FileText aria-hidden="true" className="size-4" />
                 {content.cv}
               </ButtonLink>
             ) : null}

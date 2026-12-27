@@ -30,7 +30,7 @@ Keep project order, node ids and image alt order the same in both languages. Sta
 ## Photo and CV
 
 - Put a photo at `public/avatar.jpg`. Without it the profile card shows initials.
-- Put a CV at `public/cv.pdf`. The download button appears only when the file exists.
+- Put a CV at `public/cv.pdf`. The CV button opens it in a new tab and appears only when the file exists.
 
 Both are checked at build time, so rebuild or redeploy after adding them.
 

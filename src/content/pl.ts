@@ -19,7 +19,7 @@ export const pl: Content = {
   hero: {
     greeting: 'Cześć, jestem Vlad',
     lead: 'Software engineer z Krakowa. Pracuję głównie w Javie i Spring Boot. Szukam stażu lub stanowiska junior.',
-    cv: 'Pobierz CV',
+    cv: 'Zobacz CV',
     copy: 'Kopiuj e-mail',
     copied: 'Skopiowano e-mail',
     card: {
